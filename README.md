@@ -20,6 +20,21 @@ One line of code. Instant data access
 
 [Claim your free trial](https://scrape.do/?utm_source=github&utm_medium=cfbypass)
 
+### IPnivo
+
+<a href="https://www.ipnivo.com/?utm_source=github&utm_medium=sponsorship&utm_campaign=sarperavci"><img src="assets/ipnivo-banner.png" /></a>
+
+Get unblocked with residential IPs. Rotate IPs to spread requests across a large pool, stay under per-IP rate limits, and see fewer CAPTCHAs.
+
+- 🏠 Real and clean residential IPs
+- 🌍 Country, state, city, and ASN-level targeting
+- 🔄 Flexible IP rotation and sticky sessions
+- 🔌 HTTP(S) and SOCKS5 support with high concurrency
+
+Works with CloudflareBypass via proxy / `x-proxy`.
+
+[Power your web scraping from $0.6/GB →](https://www.ipnivo.com/?utm_source=github&utm_medium=sponsorship&utm_campaign=sarperavci)
+
 ---
 
 
