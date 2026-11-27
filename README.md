@@ -24,7 +24,7 @@ One line of code. Instant data access
 
 <a href="https://www.ipnivo.com/?utm_source=github&utm_medium=sponsorship&utm_campaign=sarperavci"><img src="assets/ipnivo-banner.png" /></a>
 
-Get unblocked with residential IPs. Rotate IPs to spread requests across a large pool, stay under per-IP rate limits, and see fewer CAPTCHAs.
+IPnivo: Residential proxies with IP rotation. Spread requests across a large pool, stay under per-IP rate limits, and see fewer CAPTCHAs.
 
 - 🏠 Real and clean residential IPs
 - 🌍 Country, state, city, and ASN-level targeting
