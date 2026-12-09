@@ -24,7 +24,7 @@ One line of code. Instant data access
 
 <a href="https://www.ipnivo.com/?utm_source=github&utm_medium=sponsorship&utm_campaign=sarperavci"><img src="assets/ipnivo-banner.png" /></a>
 
-IPnivo: Residential proxies with IP rotation. Spread requests across a large pool, stay under per-IP rate limits, and see fewer CAPTCHAs.
+[IPnivo](https://www.ipnivo.com/?utm_source=github&utm_medium=sponsorship&utm_campaign=sarperavci): Residential proxies with IP rotation. Spread requests across a large pool, stay under per-IP rate limits, and see fewer CAPTCHAs.
 
 - 🏠 Real and clean residential IPs
 - 🌍 Country, state, city, and ASN-level targeting
@@ -33,7 +33,7 @@ IPnivo: Residential proxies with IP rotation. Spread requests across a large poo
 
 Works with CloudflareBypass via proxy / `x-proxy`.
 
-[Power your web scraping from $0.6/GB →](https://www.ipnivo.com/?utm_source=github&utm_medium=sponsorship&utm_campaign=sarperavci)
+[Power your web scraping from $0.28/GB →](https://www.ipnivo.com/?utm_source=github&utm_medium=sponsorship&utm_campaign=sarperavci)
 
 ---
 
