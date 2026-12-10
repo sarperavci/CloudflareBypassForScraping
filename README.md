@@ -22,7 +22,7 @@ One line of code. Instant data access
 
 ### IPnivo
 
-<a href="https://www.ipnivo.com/?utm_source=github&utm_medium=sponsorship&utm_campaign=sarperavci"><img src="assets/ipnivo-banner.png" /></a>
+<a href="https://www.ipnivo.com/?utm_source=github&utm_medium=sponsorship&utm_campaign=sarperavci"><img src="https://github.com/sarperavci/CloudflareBypassForScraping/releases/download/sponsor-assets/ipnivo-banner.png" /></a>
 
 [IPnivo](https://www.ipnivo.com/?utm_source=github&utm_medium=sponsorship&utm_campaign=sarperavci): Residential proxies with IP rotation. Spread requests across a large pool, stay under per-IP rate limits, and see fewer CAPTCHAs.
 
