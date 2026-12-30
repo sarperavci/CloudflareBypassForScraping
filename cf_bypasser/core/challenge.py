@@ -29,6 +29,12 @@ BLOCK_MARKERS = (
     "access denied",
 )
 
+# inline on every running interstitial, gone once cleared -- unlike /cdn-cgi/challenge-platform/,
+# which a cleared page still loads for scoring. the "just a moment" title lags the HTML through a
+# slow proxy, so without this is_bypassed reports success on the first poll, before the checkbox
+# is ever clicked, and no cf_clearance is ever minted (#131).
+CHALLENGE_ACTIVE_MARKER = "_cf_chl_opt"
+
 _NAV_STATUS_JS = "return (performance.getEntriesByType('navigation')[0] || {}).responseStatus || 0"
 
 
@@ -115,6 +121,8 @@ def is_bypassed(tab: Any, log: Callable[[str], None] = logging.info) -> bool:
         if "just a moment" in (tab.title or "").lower():
             return False
         lowered = tab.html.lower()
+        if CHALLENGE_ACTIVE_MARKER in lowered:
+            return False
         if "please complete the captcha" in lowered:
             return False
         return not any(marker in lowered for marker in BLOCK_MARKERS)

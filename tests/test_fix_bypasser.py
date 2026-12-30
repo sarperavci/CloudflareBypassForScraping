@@ -144,6 +144,21 @@ def test_challenge_title_not_bypassed():
     assert challenge.is_bypassed(FakeTab(title="Just a moment...")) is False
 
 
+# #131: through a slow (SOCKS5) proxy the "Just a moment" title lags the HTML, but the
+# interstitial already carries window._cf_chl_opt. is_bypassed must not report success off the
+# title alone, or solve() declares "solved" on the first poll before the checkbox is clicked.
+CHL_HTML = "<html><head><script>window._cf_chl_opt={cType:'managed'};</script></head><body>cloudflare</body></html>"
+
+
+def test_running_challenge_without_moment_title_not_bypassed():
+    assert challenge.is_bypassed(FakeTab(html=CHL_HTML, title="")) is False
+
+
+def test_solve_does_not_false_positive_on_running_challenge():
+    success, cf_detected, _ = challenge.solve(FakeTab(html=CHL_HTML, title=""), "https://x.com")
+    assert cf_detected is True and success is False
+
+
 def test_solve_never_uses_eager_load_mode():
     # eager stops loading at DOMContentLoaded and cancels Cloudflare's challenge script
     tab = FakeTab(html=NON_CF_HTML)
