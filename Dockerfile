@@ -21,6 +21,9 @@ RUN mkdir -p /out/lib && find /opt/brave.com/brave/locales -type f ! -name 'en-U
 
 FROM python:3.12-slim
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+# headless Brave gets flagged by Cloudflare; run it headful on a virtual display instead
+RUN apt-get update && apt-get install -y --no-install-recommends xvfb \
+    && rm -rf /var/lib/apt/lists/*
 COPY --from=brave /out/lib/ /
 COPY --from=brave /opt/brave.com/brave /opt/brave.com/brave
 # fail the build, not the first request, if Brave can't start with the trimmed library set
@@ -39,7 +42,8 @@ COPY cf_bypasser cf_bypasser
 COPY server.py healthcheck.py ./
 # the cookie cache file is written next to the app
 RUN chown -R app:app /app
-ENV CF_BROWSER_PATH=/opt/brave.com/brave/brave CF_HEADLESS=true CF_BROWSER_NO_SANDBOX=true CF_BROWSERS=3 PORT=8000
+ENV CF_BROWSER_PATH=/opt/brave.com/brave/brave CF_HEADLESS=false CF_BROWSER_NO_SANDBOX=true CF_BROWSERS=3 PORT=8000
+COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 USER app
 EXPOSE 8000
 
@@ -48,4 +52,4 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
 
 # tini as PID 1 reaps Brave helper processes re-parented on every browser restart.
 # args pass through: docker run IMAGE --browsers 5 (change the port with -e PORT=9000)
-ENTRYPOINT ["/usr/bin/tini", "--", "python", "server.py"]
+ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/docker-entrypoint.sh"]
