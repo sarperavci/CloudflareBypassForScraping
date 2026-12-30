@@ -19,7 +19,7 @@ on:
     - cron: '0 2 * * *'
 
 env:
-  CF_HEADLESS: "true"
+  CF_HEADLESS: "false"
   CF_BROWSER_PATH: /usr/bin/brave-browser
 
 jobs:
@@ -54,6 +54,12 @@ jobs:
         python -m pip install --upgrade pip setuptools wheel
         pip install -r server_requirements.txt
         pip install -r tests/test-requirements.txt
+
+    - name: Start virtual display
+      run: |
+        sudo apt-get install -y --no-install-recommends xvfb
+        Xvfb :99 -screen 0 1920x1080x24 &
+        echo "DISPLAY=:99" >> $GITHUB_ENV
 
     - name: Run unit tests (no real browser)
       run: |
@@ -139,6 +145,12 @@ jobs:
         pip install -r server_requirements.txt
         pip install -r tests/test-requirements.txt
 
+    - name: Start virtual display
+      run: |
+        sudo apt-get install -y --no-install-recommends xvfb
+        Xvfb :99 -screen 0 1920x1080x24 &
+        echo "DISPLAY=:99" >> $GITHUB_ENV
+
     - name: Run Quick Tests
       run: |
         python -m pytest -c tests/pytest.ini tests/test_cookies.py::test_single_cookie_generation -v
@@ -169,6 +181,12 @@ jobs:
         python -m pip install --upgrade pip
         pip install -r server_requirements.txt
         pip install -r tests/test-requirements.txt
+
+    - name: Start virtual display
+      run: |
+        sudo apt-get install -y --no-install-recommends xvfb
+        Xvfb :99 -screen 0 1920x1080x24 &
+        echo "DISPLAY=:99" >> $GITHUB_ENV
 
     - name: Test Parallel Cookie Generation
       run: |
