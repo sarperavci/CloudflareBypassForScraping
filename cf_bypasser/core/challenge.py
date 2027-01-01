@@ -163,10 +163,16 @@ def solve(tab: Any, url: str, log: Callable[[str], None] = logging.info) -> Chal
             log("Could not read page content -- treating as unconfirmed")
             return ChallengeResult(is_bypassed(tab, log), cf_detected, status)
 
-        # the interstitial is the HTTP response itself, so this is decidable right away
-        if "cloudflare" not in html_content.lower():
-            log("No Cloudflare protection detected -- either not protected or already bypassed")
-            return ChallengeResult(True, cf_detected, status)
+        # decide from the interstitial's own markers, not the bare word "cloudflare": plenty of
+        # normal pages mention it (footers, CDN notices) and must not be treated as a challenge,
+        # or we demand a cf_clearance that never comes and fail a page that loaded fine (#133).
+        is_interstitial = ("just a moment" in (tab.title or "").lower()
+                           or CHALLENGE_ACTIVE_MARKER in html_content.lower())
+        if not is_interstitial:
+            cleared = is_bypassed(tab, log)
+            log("No Cloudflare challenge detected -- not protected or already bypassed"
+                if cleared else "Not a solvable Cloudflare challenge page")
+            return ChallengeResult(cleared, False, status)
 
         cf_detected = True
         log("Cloudflare challenge detected. Polling for the checkbox...")

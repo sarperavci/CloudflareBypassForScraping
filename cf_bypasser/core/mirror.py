@@ -9,6 +9,7 @@ from urllib.parse import urlparse
 from curl_cffi.requests import AsyncSession
 
 from cf_bypasser.core.bypasser import CFBypasser
+from cf_bypasser.core.challenge import origin_of
 from cf_bypasser.utils.config import BrowserConfig
 from cf_bypasser.utils.misc import cache_key
 from cf_bypasser.utils.constants import (
@@ -172,7 +173,11 @@ class RequestMirror:
                     parsed_hostname = urlparse(target_url).netloc
                     self.bypasser.cookie_cache.invalidate(cache_key(parsed_hostname, proxy))
 
-                cf_data = await self.bypasser.get_or_generate_cookies(target_url, proxy)
+                # clearance is host-wide, so solve on the origin rather than the exact path: a
+                # binary/download path (text/csv, attachments) is downloaded by the browser instead
+                # of navigated to, which fails cookie generation otherwise (#133). the curl replay
+                # below still hits the real path and returns its bytes.
+                cf_data = await self.bypasser.get_or_generate_cookies(origin_of(target_url), proxy)
 
                 if not cf_data:
                     raise Exception("Failed to get Cloudflare clearance cookies")
