@@ -82,7 +82,7 @@ curl "http://localhost:8000/api/data" -H "x-hostname: cf-protected-website.com"
 
 # How it works
 
-Two ways to get past Cloudflare, both powered by a pool of real Brave browsers driven by DrissionPage and reused across requests.
+Two ways to get past Cloudflare, both powered by a pool of real Brave Origin browsers driven by DrissionPage and reused across requests.
 
 ## 🍪 Cookie generation — `/cookies`
 

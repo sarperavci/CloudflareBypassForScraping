@@ -8,10 +8,10 @@ RUN apt-get update \
     && echo "deb [signed-by=/usr/share/keyrings/brave-browser-archive-keyring.gpg] https://brave-browser-apt-release.s3.brave.com/ stable main" \
         > /etc/apt/sources.list.d/brave-browser-release.list \
     && apt-get update \
-    && apt-get install -y --no-install-recommends brave-browser fonts-liberation tini
+    && apt-get install -y --no-install-recommends brave-origin fonts-liberation tini
 # collect only the shared libs Brave links against, plus NSS modules it dlopens at runtime
-RUN mkdir -p /out/lib && find /opt/brave.com/brave/locales -type f ! -name 'en-US.pak' -delete \
-    && for bin in /opt/brave.com/brave/brave /opt/brave.com/brave/chrome_crashpad_handler /opt/brave.com/brave/*.so; do \
+RUN mkdir -p /out/lib && find /opt/brave.com/brave-origin/locales -type f ! -name 'en-US.pak' -delete \
+    && for bin in /opt/brave.com/brave-origin/brave /opt/brave.com/brave-origin/chrome_crashpad_handler /opt/brave.com/brave-origin/*.so; do \
          ldd "$bin" 2>/dev/null | awk '/=> \//{print $3}'; done | sort -u > /tmp/libs \
     && (ls /usr/lib/*-linux-gnu/libsoftokn3.so /usr/lib/*-linux-gnu/libfreebl*.so /usr/lib/*-linux-gnu/libnssckbi.so \
           /usr/lib/*-linux-gnu/nss/*.so 2>/dev/null >> /tmp/libs || true) \
@@ -25,11 +25,11 @@ ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_
 RUN apt-get update && apt-get install -y --no-install-recommends xvfb \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=brave /out/lib/ /
-COPY --from=brave /opt/brave.com/brave /opt/brave.com/brave
+COPY --from=brave /opt/brave.com/brave-origin /opt/brave.com/brave-origin
 # fail the build, not the first request, if Brave can't start with the trimmed library set
 RUN ldconfig && useradd --create-home --uid 1000 app \
-    && ! ldd /opt/brave.com/brave/brave | grep "not found" \
-    && /opt/brave.com/brave/brave --version
+    && ! ldd /opt/brave.com/brave-origin/brave | grep "not found" \
+    && /opt/brave.com/brave-origin/brave --version
 WORKDIR /app
 ARG INSTALL_TEST_DEPS=0
 COPY server_requirements.txt .
@@ -42,7 +42,7 @@ COPY cf_bypasser cf_bypasser
 COPY server.py healthcheck.py ./
 # the cookie cache file is written next to the app
 RUN chown -R app:app /app
-ENV CF_BROWSER_PATH=/opt/brave.com/brave/brave CF_HEADLESS=false CF_BROWSER_NO_SANDBOX=true CF_BROWSERS=3 PORT=8000
+ENV CF_BROWSER_PATH=/opt/brave.com/brave-origin/brave CF_HEADLESS=false CF_BROWSER_NO_SANDBOX=true CF_BROWSERS=3 PORT=8000
 COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 USER app
 EXPOSE 8000

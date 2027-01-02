@@ -190,7 +190,7 @@ def test_find_brave_missing_explicit_path_fails_loudly(tmp_path):
 
 def test_find_brave_autodetects(monkeypatch, tmp_path):
     import cf_bypasser.browser.pool as pool_mod
-    exe = tmp_path / "brave-browser"
+    exe = tmp_path / "brave-origin"
     exe.write_text("")
     monkeypatch.setattr(pool_mod, "_BRAVE_CANDIDATES", (str(tmp_path / "missing"), str(exe)))
     assert pool_mod.find_brave(None) == str(exe)
@@ -213,6 +213,11 @@ def test_browser_args_use_locale():
     args = browser_args("de-DE")
     assert "--lang=de-DE" in args
     assert "--accept-lang=de-DE,de" in args
+
+
+def test_browser_args_skip_origin_startup_dialog():
+    from cf_bypasser.browser.pool import browser_args
+    assert "--skip-origin-startup-dialog" in browser_args("en-US")
 
 
 def test_env_settings(monkeypatch):
