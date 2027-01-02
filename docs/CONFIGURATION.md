@@ -41,11 +41,11 @@ A rotating residential proxy can change its exit IP unexpectedly, which invalida
 | `CF_MIRROR_RETRY_DELAY` | `0.5` | Seconds to wait between mirror retries; raise it to avoid hammering a site. |
 | `CF_MAX_SESSIONS` | `128` | Maximum number of cached `curl_cffi` mirror sessions (LRU, one per `hostname:proxy`). The least-recently-used session is closed and evicted past this limit. |
 
-## Browser (Brave via DrissionPage)
+## Browser (Brave Origin via DrissionPage)
 
 | Variable | Default | Description |
 |---|---|---|
-| `CF_BROWSER_PATH` | auto-detect | Path to the Brave executable. When unset, the standard macOS/Linux install locations are tried; startup fails if Brave isn't found. |
+| `CF_BROWSER_PATH` | auto-detect | Path to the browser executable. When unset, the standard install locations of Brave Origin (Linux) and Brave (macOS) are tried; startup fails if neither is found. To use regular Brave on Linux, set this to `/usr/bin/brave-browser`. |
 | `CF_HEADLESS` | `false` (`true` in Docker) | Run Brave headless. Same as `server.py --headless`. |
 | `CF_LOCALE` | `en-US` | Browser language (`--lang`/`Accept-Language`) and the `Accept-Language` sent by request mirroring. Match it to your proxy's region. |
 | `CF_HTML_SETTLE_POLL` | `0.5` | Seconds between HTML snapshots while `/html` waits for the page to stop changing. |
@@ -55,7 +55,7 @@ A rotating residential proxy can change its exit IP unexpectedly, which invalida
 | `CF_BROWSER_NO_SANDBOX` | `false` (`true` in Docker) | Pass `--no-sandbox`; needed inside containers under Docker's default seccomp profile. Applied automatically when running as root. The browser loads URLs your clients choose, so treat the container as untrusted: it runs as a non-root user and holds no secrets, and you can re-enable the sandbox by running with a seccomp profile that allows user namespaces and setting this to `false`. |
 | `PORT` | `8000` | Port the server listens on (same as `--port`); the Docker healthcheck follows it. |
 
-Brave's own telemetry/update hosts (`brave.com`, `bravesoftware.com`, `brave.software` and their subdomains) are always blocked: unresolvable in the browser and refused by the proxy relay. Brave's telemetry can't be disabled any other way. As a consequence, Brave's own websites can't be scraped.
+Brave's own telemetry/update hosts (`brave.com`, `bravesoftware.com`, `brave.software` and their subdomains) are always blocked: unresolvable in the browser and refused by the proxy relay. Brave Origin turns the usage ping and P3A analytics off by default, but regular Brave (used on macOS) leaves them on, so the hosts are blocked for both. As a consequence, Brave's own websites can't be scraped.
 
 ## Proxies
 

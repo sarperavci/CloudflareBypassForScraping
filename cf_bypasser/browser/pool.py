@@ -26,9 +26,9 @@ from cf_bypasser.utils.constants import (
 
 _BRAVE_CANDIDATES = (
     "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",
-    "/usr/bin/brave-browser",
-    "/usr/bin/brave-browser-stable",
-    "/opt/brave.com/brave/brave",
+    "/usr/bin/brave-origin",
+    "/usr/bin/brave-origin-stable",
+    "/opt/brave.com/brave-origin/brave",
 )
 
 _RELAUNCH_BACKOFF_SECONDS = (1, 2, 4, 8, 16, 30)
@@ -48,7 +48,7 @@ def find_brave(explicit: Optional[str] = BROWSER_PATH) -> str:
     for path in _BRAVE_CANDIDATES:
         if os.path.exists(path):
             return path
-    raise FileNotFoundError("Brave browser not found; install it or set CF_BROWSER_PATH")
+    raise FileNotFoundError("Brave Origin (Linux) or Brave (macOS) not found; install it or set CF_BROWSER_PATH")
 
 
 def launch_chromium(headless: bool = HEADLESS, browser_path: Optional[str] = None) -> Chromium:
@@ -66,11 +66,12 @@ def launch_chromium(headless: bool = HEADLESS, browser_path: Optional[str] = Non
 
 
 def browser_args(locale: str) -> List[str]:
-    # Brave's telemetry can't be switched off; make its hosts unresolvable instead
+    # regular Brave (macOS) has telemetry on by default; make its hosts unresolvable for both browsers
     rules = ", ".join(f"MAP {h} ~NOTFOUND" for d in BRAVE_DOMAINS for h in (d, f"*.{d}"))
     return [
         "--no-first-run",
         "--no-default-browser-check",
+        "--skip-origin-startup-dialog",
         "--disable-dev-shm-usage",
         # STUN over UDP bypasses HTTP/SOCKS proxies and would expose the real IP
         "--force-webrtc-ip-handling-policy=disable_non_proxied_udp",

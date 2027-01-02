@@ -20,7 +20,7 @@ on:
 
 env:
   CF_HEADLESS: "false"
-  CF_BROWSER_PATH: /usr/bin/brave-browser
+  CF_BROWSER_PATH: /usr/bin/brave-origin
 
 jobs:
   test:
@@ -47,7 +47,7 @@ jobs:
         sudo apt-get update
         sudo curl -fsSLo /usr/share/keyrings/brave-browser-archive-keyring.gpg https://brave-browser-apt-release.s3.brave.com/brave-browser-archive-keyring.gpg
         echo "deb [signed-by=/usr/share/keyrings/brave-browser-archive-keyring.gpg] https://brave-browser-apt-release.s3.brave.com/ stable main" | sudo tee /etc/apt/sources.list.d/brave-browser-release.list
-        sudo apt-get update && sudo apt-get install -y --no-install-recommends brave-browser fonts-liberation
+        sudo apt-get update && sudo apt-get install -y --no-install-recommends brave-origin fonts-liberation
 
     - name: Install Python dependencies
       run: |
@@ -140,7 +140,7 @@ jobs:
         sudo apt-get update
         sudo curl -fsSLo /usr/share/keyrings/brave-browser-archive-keyring.gpg https://brave-browser-apt-release.s3.brave.com/brave-browser-archive-keyring.gpg
         echo "deb [signed-by=/usr/share/keyrings/brave-browser-archive-keyring.gpg] https://brave-browser-apt-release.s3.brave.com/ stable main" | sudo tee /etc/apt/sources.list.d/brave-browser-release.list
-        sudo apt-get update && sudo apt-get install -y --no-install-recommends brave-browser fonts-liberation
+        sudo apt-get update && sudo apt-get install -y --no-install-recommends brave-origin fonts-liberation
         python -m pip install --upgrade pip
         pip install -r server_requirements.txt
         pip install -r tests/test-requirements.txt
@@ -177,7 +177,7 @@ jobs:
         sudo apt-get update
         sudo curl -fsSLo /usr/share/keyrings/brave-browser-archive-keyring.gpg https://brave-browser-apt-release.s3.brave.com/brave-browser-archive-keyring.gpg
         echo "deb [signed-by=/usr/share/keyrings/brave-browser-archive-keyring.gpg] https://brave-browser-apt-release.s3.brave.com/ stable main" | sudo tee /etc/apt/sources.list.d/brave-browser-release.list
-        sudo apt-get update && sudo apt-get install -y --no-install-recommends brave-browser fonts-liberation
+        sudo apt-get update && sudo apt-get install -y --no-install-recommends brave-origin fonts-liberation
         python -m pip install --upgrade pip
         pip install -r server_requirements.txt
         pip install -r tests/test-requirements.txt

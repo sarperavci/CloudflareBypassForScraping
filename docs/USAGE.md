@@ -19,13 +19,13 @@ docker run -p 8000:8000 ghcr.io/sarperavci/cloudflarebypassforscraping:latest
 Images are published for `linux/amd64` and `linux/arm64`. Besides `latest`, every release `vX.Y.Z` is tagged `X.Y.Z`, `X.Y` and `X`, so you can pin a version (e.g. `:3.0.0` or `:3`).
 
 ### Manual
-Requires the [Brave browser](https://brave.com/linux/).
+Requires [Brave Origin](https://brave.com/origin/linux/) on Linux (free there), or the regular [Brave browser](https://brave.com/) on macOS, where Origin needs a purchase.
 ```bash
 pip install -r server_requirements.txt
 python server.py --browsers 3
 ```
 
-`server.py` accepts `--host`, `--port`, `--workers`, `--log-level`, `--browsers` (reused browsers per worker, default 3), `--headless`, `--enable-cache` (cookie caching is off by default) and `--auth-token`. The Docker image runs Brave headless; arguments pass through, e.g. `docker run -p 8000:8000 IMAGE --browsers 5`.
+`server.py` accepts `--host`, `--port`, `--workers`, `--log-level`, `--browsers` (reused browsers per worker, default 3), `--headless`, `--enable-cache` (cookie caching is off by default) and `--auth-token`. The Docker image runs Brave Origin headful on a virtual display; arguments pass through, e.g. `docker run -p 8000:8000 IMAGE --browsers 5`.
 
 ### Build from source
 ```bash
